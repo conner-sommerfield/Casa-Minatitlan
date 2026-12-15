@@ -6,12 +6,18 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     public float mouseSensitivity = 2f;
 
+    public Transform playerCamera;
+
     private CharacterController controller;
     private float rotationX = 0f;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+
+        if (playerCamera == null)
+            playerCamera = Camera.main.transform;
+
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -29,9 +35,10 @@ public class PlayerMovement : MonoBehaviour
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
         rotationX -= mouseY;
-        rotationX = Mathf.Clamp(rotationX, -80f, 80f);
+        rotationX = Mathf.Clamp(rotationX, -85f, 85f);
 
-        Camera.main.transform.localRotation = Quaternion.Euler(rotationX, 0f, 0f);
+        playerCamera.localRotation = Quaternion.Euler(rotationX, 0f, 0f);
+
         transform.Rotate(Vector3.up * mouseX);
     }
 }
